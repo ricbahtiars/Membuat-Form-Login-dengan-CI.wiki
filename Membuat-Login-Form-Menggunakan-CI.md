@@ -125,7 +125,101 @@ Caranya dengan menambahkan sedikit code { } pada Registrasi akun. Tujuan dari me
 
     3) Setelah itu kita membuat file koneksi terlebih dahulu. Untuk codenya { } , disini perintah mysqli_connect itu menghubung kan ke sql atau database. Kemudian (“localhost”,”root”,””,”praktikum”) itu maksudnya localhost karena kita berada di dalam folder htdoc xampp, root itu user dari database, yang kosong itu merupakan katasandi database (jika ada diisi, dan jika tidak ada bisa dikosongkan", dan prak itu adalah nama database yang kita buat tadi. Contohnya kurang lebih seperti berikut ini :
 
+<img width="798" alt="23" src="https://user-images.githubusercontent.com/62317618/87128612-204f6080-c2ba-11ea-845a-95ab14b0e9cc.PNG">
 
+    4) Kemudian kita buat button login jika diklik maka akan mengakses koneksi yang telah kita bua tadi. Yaitu dengan code "include"../koneksi.php";" , ../ itu maksudnya letak file koneksi.php berada di luar folder Views. Kemudian kita membuat variabel inputan data, dengan code {$email = $_POST['email'];$password = $_POST['password'];} , $email dan $password merupakan variabel. Kemudian [‘email] dan [‘password’] itu merupakan data yang nantinya kita input di login form. Jadi pada proses ini juga dilakukan penyimpanan data yang diPOST melalui kolom email dan password. Untuk contoh kodingannya kurang lebih seperti berikut ini :
+
+<img width="796" alt="24" src="https://user-images.githubusercontent.com/62317618/87128806-70c6be00-c2ba-11ea-9d76-d252c42cafbd.PNG">
+
+    5) Lanjut ke dalam proses pengecekan data yang diinput dengan yang ada didatabase. Codenya {$cek_email = mysqli_query( $conn," Select * FROM user WHERE email ='$email'");} ,pada proses ini terdapat query { select * FROM user Where email =’$email’” } maksudnya query ini mengecek dalam tabel user dimana email yang ada didatabase apakah sama dengan email yang diinputkan pada variabel email.
+
+<img width="791" alt="25" src="https://user-images.githubusercontent.com/62317618/87129000-d31fbe80-c2ba-11ea-9ff7-d43d54812804.PNG">
+
+     Lalu proses menghitung row, dimana dalam proses ini jika email yang diinput sama dengan yang didatabase akan diberi nilai = 1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Codenya { $row = mysqli_num_rows($cek_email);} ,contohnya seperti berikut ini :
+
+    6) kemudian lanjut kedalam proses logika pengecekan data didalam row. Jika data dalam row == 1 atau ditemukan maka akan lanjut ke dalam proses seleksi password, dan jika data dalam row != 1 atau data tidak ditemukan maka akan ada alert/pemberitahuan bahwa email yang diinputkan salah atau tidak terdaftar. Codenya { if ( $row === 1 ) {} else { //alert username salah echo"<script> alert('Email salah atau Email tidak terdaftar')</script>"; }} ,seperti contoh berikut ini :
+
+<img width="798" alt="26" src="https://user-images.githubusercontent.com/62317618/87129213-28f46680-c2bb-11ea-949e-3eee63ccf6ab.PNG">
+
+Kemudian buat code untuk prosedur seleksi password, dengan fungsi { $fetch_password = mysqli_fetch_assoc($cek_email); } ,fungsi fetch ini untuk mengambil password dari database.
+
+Kemudian lanjut ke perintah untuk mengecek password yang diinput itu sama atau tidak dengan password yang ada didalam database. Dengan code { $cek_password = $fetch_password['password']; } ,seperti contoh berikut ini :
+
+    7) kelogika pengecekan password yang diinput dengan yang ada didatabase,dengan
+
+code { if ( $cek_password <> $password ) {echo"<script>alert('Kata Sandi Salah')</script>";}
+
+else {echo"<script>document,location.href='home.php'</script>";} }
+
+disini jika $cek_password <> $password maka akan otomatis menampilkan alert/pemberitahuan bahwa Kata Sandi Salah. Sedangakan jika katasandi benar maka akan secara otomatis berpindah ke laman "home.php". Contohnya seperti berikut ini :
+
+<img width="796" alt="27" src="https://user-images.githubusercontent.com/62317618/87129418-8092d200-c2bb-11ea-9388-252777806498.PNG">
+
+16. Jika sudah menyelesaikan logika koneksi kedalam database. Sekarang kita lihat dahulu isi dalam tabel user yang ada di database kita. Dengan query "SELECT * FROM USER;",jika query tersebut dieksekusi maka akan tampil seluruh data yang ada di tabel user. Contohnya seperti berikut ini :
+
+<img width="960" alt="28" src="https://user-images.githubusercontent.com/62317618/87129542-b1730700-c2bb-11ea-8a9d-6f31181f87bb.PNG">
+
+17. Jika kita langsung klik tombol login tanpa mengisi data email dan kata sandi. Maka akan muncul peringatan untuk wajib mengisi email dan kata sandi, seperti contoh berikut ini :
+
+<img width="960" alt="29" src="https://user-images.githubusercontent.com/62317618/87129613-d23b5c80-c2bb-11ea-83ab-5fa21494c83f.PNG">
+
+18. Sekarang kita mencoba mengisi data dengan kata sandi yang salah. Disini kita menggunakan email = rickybahtiar12@gmail.com dan menggunakan katasandi yang salah. Contohnya seperti berikut ini :
+
+<img width="960" alt="30" src="https://user-images.githubusercontent.com/62317618/87129745-06168200-c2bc-11ea-8946-9eb30b780afc.PNG">
+
+(muncul alert yang mengatakan bahwa kata sandi salah)
+
+19. Sekarang kita coba untuk login tapi email yang kita inputkan itu tidak terdaftar dalam database. Disini kita menggunakan katasandi yang benar namun email yang kita inputkan tidak sesuai yang ada didatabase, seperti contoh berikut ini :
+
+<img width="960" alt="31" src="https://user-images.githubusercontent.com/62317618/87129920-47a72d00-c2bc-11ea-9998-6768db9849e3.PNG">
+
+(muncul alert yang mengatakan bahwa email tidak terdaftar atau email salah)
+
+20. Kemudian kita mencoba login dengan data yang benar dan yang ada didalam database. seperti contoh berikut ini :
+
+<img width="960" alt="33" src="https://user-images.githubusercontent.com/62317618/87131155-3101d580-c2be-11ea-900b-1d24b96eb0c2.PNG">
+<img width="960" alt="32" src="https://user-images.githubusercontent.com/62317618/87131160-33fcc600-c2be-11ea-9c0d-1d8df83145c0.PNG">
+
+21. Membuat data registrasi tersimpan kedalam database
+    1) Pertama buka "app/Models", kemudian bikin new file dengan nama "m_user.php", dan masukkan code seperti berikut ini :
+
+<img width="798" alt="34" src="https://user-images.githubusercontent.com/62317618/87131369-7f16d900-c2be-11ea-815c-1440ee007498.PNG">
+
+    2) Kemudian tambahkan code "use CodeIgniter\Controller; use App\Models\M_user;" pada file "User.php".
+    3) Kemudian buat method regis yang berfungsi untuk menyimpan data inputan kedalam database. Codenya seperti berikut ini :
+
+<img width="797" alt="35" src="https://user-images.githubusercontent.com/62317618/87131518-b5ecef00-c2be-11ea-9df3-8668bd0aaf16.PNG">
+
+    4) Kemudian tambahkan code "action="= base_url('User/regis')?>"" ,tujuannya agar method regis di Controllers berfungsi pada menu register.
+
+<img width="801" alt="36" src="https://user-images.githubusercontent.com/62317618/87131608-d87f0800-c2be-11ea-8bf1-e8d41282d66c.PNG">
+
+22. Membuat Flash data
+    1) Pertama buka file "User.php" difolder "app/Controllers". Setelah itu tambahkan code"session()-> setFlashdata('message','Registrasi'); ", dibawah $save. Seperti berikut ini :
+
+<img width="798" alt="37" src="https://user-images.githubusercontent.com/62317618/87131734-09f7d380-c2bf-11ea-8972-1e4cca1456ec.PNG">
+
+    2) Kemudian panggil bagian message yang dibuat pada file "User.php" di file "login.php". Code berikut ini akan menampilkan pemberitahuan jika registrasi berhasil. Contoh codenya seperti berikut ini :
+
+<img width="799" alt="38" src="https://user-images.githubusercontent.com/62317618/87131817-2c89ec80-c2bf-11ea-8b6b-4157a288c0ed.PNG">
+
+    3) Lalu kita buka menu register di localhost/sistem-login/public/user/register.php. Akan muncul tampilan register, kemudian isi data seperti berikut ini :
+
+<img width="960" alt="39" src="https://user-images.githubusercontent.com/62317618/87132011-74a90f00-c2bf-11ea-95be-c7b2cd52cd8d.PNG">
+
+    setelah mengisi data klik tombol "Daftar", Jika berhasil akan muncul Flashdata/pemberitahuan seperti berikut ini :
+
+
+<img width="960" alt="41" src="https://user-images.githubusercontent.com/62317618/87132208-bb970480-c2bf-11ea-8d69-9ba5576654ac.PNG">
+
+lalu refresh database dan data sudah tersimpan.
+
+<img width="748" alt="40" src="https://user-images.githubusercontent.com/62317618/87132017-770b6900-c2bf-11ea-9130-6621edd9c3c6.PNG">
+
+
+Terimakasih.
+
+*Kendala ERROR pada saat pengerjaan adalah pada saat menghubungkan form login & registrasi dengan database
 
 
 
