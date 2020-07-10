@@ -53,3 +53,82 @@ Scroll kebawah kemudian di line 36 hapus index.html . Jadi nanti isinya kosong.
     1) Buka folder public/template/pages kemudian pilih "auth-login.html", isi code ini adalah untuk tampilan login form.
     2) Copy semua data yang ada di "auth-login.html", kemudian paste di "app/Config/Views login.php" . Seperti berikut ini.
 
+<img width="927" alt="9" src="https://user-images.githubusercontent.com/62317618/87126092-cea4d700-c2b5-11ea-9e4f-174dc1e81e85.PNG">
+
+    3) kemudian cut headernya dan dipindahkan ke file "header.php".
+
+<img width="926" alt="10" src="https://user-images.githubusercontent.com/62317618/87126348-3b1fd600-c2b6-11ea-9ab6-f2bce0fb3c20.PNG">
+
+    4) cut juga bagian footernya lalu pindahkan ke file "footer.php".
+
+<img width="925" alt="11" src="https://user-images.githubusercontent.com/62317618/87126464-686c8400-c2b6-11ea-9cea-a974b2b6b989.PNG">
+
+    5) Kita tadi telah memisahkan 3 bagian dalam login form yaitu header untuk bagian atas, login untuk body, dan footer untuk bagian bawah. Selanjutnya buka folder "app/Controllers" kemudian buat file "User.php" fungsi file ini yaitu sebagai controllers .
+
+    6) Lalu pada folder "Views/templates/content.php". Isi code seperti berikut ini di dalam file content.php :
+
+<img width="925" alt="12" src="https://user-images.githubusercontent.com/62317618/87126680-d7e27380-c2b6-11ea-91d2-a81a0d3691fe.PNG">
+
+    7) Kemudian pindah ke file "wrapper.php", tambahkanlah code seperti berikut ini :
+
+<img width="925" alt="13" src="https://user-images.githubusercontent.com/62317618/87126816-0eb88980-c2b7-11ea-87b9-5e8677608825.PNG">
+
+    8) Sekarang kembali lagi kedalam folder "app/Controllers/User.php", tambahkanlah code seperti berikut ini :
+    "fungsi code disini merupakan untuk mengatur data yang akan ditampilkan"
+
+<img width="926" alt="14" src="https://user-images.githubusercontent.com/62317618/87126955-4c1d1700-c2b7-11ea-8e08-4b9b9bdd13e7.PNG">
+
+    9) Kemudian buka folder Config dan pilih file "Routes.php". Ubah file pada line ke 19 dan 33 (dari Home menjadi User) disini penggantian Controllers dilakukan karena fungsi tampil sudah dibuat didalam file "User.php".
+
+<img width="927" alt="15" src="https://user-images.githubusercontent.com/62317618/87127136-9c947480-c2b7-11ea-88f6-c549719e856c.PNG">
+
+    10) Kemudian buka file "header.php", buat link_url untuk menyesuaikan file yang berada di folder lain seperti pada line 16 dan 17 <link rel="stylesheet" href="<?= base_url('template') ?>/assets/css/style.css">
+  <link rel="stylesheet" href="<?= base_url('template') ?>/assets/css/components.css"> 
+maksudnya link url buat menyamakan data yang berada di folder template agar sesuai dengan css ataupun js nya.
+
+<img width="926" alt="16" src="https://user-images.githubusercontent.com/62317618/87127364-001ea200-c2b8-11ea-8b4a-afb2e839cad6.PNG">
+
+    11) kemudian di file "footer.php" lakukan hal yang sama pada template js nya.
+
+    12) Setelah selesai, kita mencoba mengakses "localhost/sistem-login/public/" untuk melihat hasil dari codingan login form. Seperti berikut ini tampilannya :
+
+<img width="960" alt="17" src="https://user-images.githubusercontent.com/62317618/87127554-470c9780-c2b8-11ea-9a34-76175e1259ce.PNG">
+
+14.  Membuat tampilan **register**
+
+    1) Kemudian kita akan membuat menu register, pertama pilih file "auth-register.html" yang berada di folder "Public/template/pages". Kemudian salin seluruh code dan paste ke dalam file "register" dalam folder "app/Views"
+
+<img width="926" alt="18" src="https://user-images.githubusercontent.com/62317618/87127738-9c48a900-c2b8-11ea-8733-9571b92094f8.PNG">
+
+Setelah data di copy, kita akan menghapus bagian header dan footer. Karena bagian header dan footer tadi sudah dibuat pada file "header.php" dan "footer.php"
+
+    2) Buka folder Controllers kemudian tambahkan code berikut pada file User.php. Penambahan method ini berfungsi agar dapat menampilkan menu register.
+
+<img width="801" alt="19" src="https://user-images.githubusercontent.com/62317618/87127820-ce5a0b00-c2b8-11ea-9139-7dc998745fbb.PNG">
+
+    3) Setelah selesai kita coba mengaksenya dengan "localhost/sistem-login/public/user/register", nanti akan muncul tampilan seperti berikut ini. Jika tampilannya tidak sesuai bisa diatur sesuai dengan keinginan kita di folder "app/config/Views/register.php".
+
+<img width="960" alt="20" src="https://user-images.githubusercontent.com/62317618/87128017-1da03b80-c2b9-11ea-8abf-c8892c0cf255.PNG">
+
+    4) Kemudian kita membuat link url untuk pindah dari login form ke menu register(jadi ketika kita di dalam menu login kita cukup menekan buat akun untuk secara otomatis pindah ke laman register).
+Caranya dengan menambahkan sedikit code { } pada Registrasi akun. Tujuan dari menambahkan code tersebut agar ketika kita mengklik "Registrasi" maka akan secara otomatis berpindah ke laman register.
+
+<img width="798" alt="21" src="https://user-images.githubusercontent.com/62317618/87128227-78399780-c2b9-11ea-914e-cfad7d105f44.PNG">
+
+15. Membuat login form terhubung ke database
+
+    1) Pertama karena pada template tidak ada "name" pada tombol button, maka kita beri name terlebih dahulu. Untuk code nya cukup "name=”login”" , seperti berikut ini :
+
+<img width="799" alt="22" src="https://user-images.githubusercontent.com/62317618/87128376-b5058e80-c2b9-11ea-9b0f-4be409aaf8f6.PNG">
+
+    2) Kemudian kita mengecek apakah tombol button berfungsi jika kita klik tombol Login . Yaitu dengan memberi code logika "if (isset($_POST[‘login’])) "echo”Tombol berhasil”; ?>".
+
+    3) Setelah itu kita membuat file koneksi terlebih dahulu. Untuk codenya { } , disini perintah mysqli_connect itu menghubung kan ke sql atau database. Kemudian (“localhost”,”root”,””,”praktikum”) itu maksudnya localhost karena kita berada di dalam folder htdoc xampp, root itu user dari database, yang kosong itu merupakan katasandi database (jika ada diisi, dan jika tidak ada bisa dikosongkan", dan prak itu adalah nama database yang kita buat tadi. Contohnya kurang lebih seperti berikut ini :
+
+
+
+
+
+
+
+
