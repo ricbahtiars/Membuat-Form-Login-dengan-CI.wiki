@@ -12,7 +12,7 @@ https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css
 
 untuk Bootstrap dan JQuery nanti akan kita gunakan pada view, jadi tinggal copas link diatas.
 
-**2. Kemarin kita sudah install CI untuk membubat Form Login, sekarang kita menggunakan folder project kemarin, baik databasenya juga, hanya saja sekarang kita hanya perlu menambahkan file "User_login, User_model, & User_View" seperti pada gambar berikut : **
+2. Kemarin kita sudah install CI untuk membubat Form Login, sekarang kita menggunakan folder project kemarin, baik databasenya juga, hanya saja sekarang kita hanya perlu menambahkan file "User_login, User_model, & User_View" seperti pada gambar berikut : 
 
 <img width="130" alt="1" src="https://user-images.githubusercontent.com/62317618/87525555-db5d6c80-c6b3-11ea-8dfd-3aa164cf0f49.PNG">
 
